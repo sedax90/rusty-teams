@@ -17,6 +17,7 @@ use crate::data::{is_one_on_one, one_on_one_bot, others};
 use crate::sidebar_model::{AvatarSpec, Face, group_picture};
 use crate::theme;
 use app_ui_kit::layout::{ISLAND_GAP, RAIL_WIDTH, SIDEBAR_WIDTH};
+use app_ui_kit::render::elements::emoji_label;
 use gpui_kit::assets::IconName;
 use gpui_kit::component::{button::Button, h_flex, v_flex};
 use teams_core::is_notes_chat;
@@ -332,7 +333,11 @@ impl ConversationView {
                                     .text_color(theme::text())
                                     .map(|title| match names_title {
                                         Some(names) => title.child(names),
-                                        None => title.child(header_title),
+                                        None => title.child(emoji_label(
+                                            header_title.into(),
+                                            FontWeight::SEMIBOLD,
+                                            theme::text(),
+                                        )),
                                     }),
                             )
                             .children(external)
